@@ -31,18 +31,20 @@
   .brand svg { height: 22px; width: auto; display: block; color: #18181B; }
   h1 { margin: 0; font-weight: 700; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
 
-  .header-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; width: 100%; }
+  /* Kompaktere Buttons: niedriger, kleinere Schrift und Icons -> feinere Optik */
   button.btn {
-    display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px;
-    border-radius: 1000px; font-family: inherit; font-weight: 600; font-size: 16px;
+    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 15px;
+    border-radius: 1000px; font-family: inherit; font-weight: 600; font-size: 13px;
     cursor: pointer; transition: all 200ms cubic-bezier(0.2,0.8,0.2,1); white-space: nowrap;
   }
+  button.btn svg { width: 14px; height: 14px; flex-shrink: 0; }
   button.btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-outline { border: 2px solid #5046E8; background: #FFFFFF; color: #5046E8; }
+  .btn-outline { border: 1.5px solid #5046E8; background: #FFFFFF; color: #5046E8; }
   .btn-outline:not(:disabled):hover { background: #5046E8; color: #FFFFFF; }
   .btn-solid {
     border: none; background: #5046E8; color: #FFFFFF;
-    box-shadow: 0 6px 18px rgba(80,70,232,0.32);
+    box-shadow: 0 3px 10px rgba(80,70,232,0.22);
   }
   .btn-solid:not(:disabled):hover { background: #4038C4; }
   .btn-solid:not(:disabled):active { transform: scale(0.98); }
@@ -186,53 +188,23 @@
     .row-actions { justify-content: flex-start; }
   }
 
-  /* App-Shell: Sidebar links (auf Höhe des Logos) + Hauptbereich.
-     Geschlossen: Sidebar liegt als Overlay über der Seite und nimmt keinen
-     Platz im Layout ein -> Hauptinhalt bleibt exakt mittig zentriert.
-     Offen: Sidebar wird Teil des Flex-Layouts und schiebt den Hauptbereich
-     sichtbar nach rechts (Push-Effekt). */
-  .app-shell { display: flex; align-items: stretch; min-height: 100vh; width: 100%; position: relative; }
-
-  .tools-sidebar {
-    position: fixed; top: 0; left: 0; width: 76px; height: 100vh; z-index: 400;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 48px 14px 0; box-sizing: border-box;
-    transition: width 280ms cubic-bezier(0.2,0.8,0.2,1), align-items 280ms cubic-bezier(0.2,0.8,0.2,1), padding 280ms cubic-bezier(0.2,0.8,0.2,1);
+  /* Modus-Umschalter (rechtsbündig neben den Buttons) */
+  .mode-switch {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 2px;
+    height: 34px; padding: 3px; border-radius: 1000px; background: #E7E6FB;
   }
-  .tools-sidebar.open {
-    position: sticky; align-self: flex-start; flex: 0 0 auto;
-    width: 210px; align-items: flex-start; padding: 48px 16px 0;
+  .mode-switch button {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 13px;
+    border: none; border-radius: 1000px; background: transparent; color: #5046E8;
+    font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;
+    transition: background 180ms cubic-bezier(0.2,0.8,0.2,1), color 180ms ease, box-shadow 180ms ease;
   }
-
-  .tools-sidebar-toggle {
-    width: 30px; height: 30px; flex-shrink: 0; border-radius: 1000px; border: 1px solid #E4E4E7;
-    background: #FFFFFF; color: #5046E8; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: background 150ms ease, border-color 150ms ease;
+  .mode-switch button svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .mode-switch button:not(.active):hover { background: rgba(255,255,255,0.6); }
+  .mode-switch button.active {
+    background: #5046E8; color: #FFFFFF; box-shadow: 0 2px 8px rgba(80,70,232,0.28); cursor: default;
   }
-  .tools-sidebar-toggle:hover { background: #F0EFFD; border-color: #5046E8; }
-  .tools-sidebar-toggle svg { transition: transform 220ms cubic-bezier(0.2,0.8,0.2,1); }
-  .tools-sidebar.open .tools-sidebar-toggle svg { transform: rotate(180deg); }
-
-  .tools-sidebar-panel {
-    width: 100%; margin-top: 16px; display: flex; flex-direction: column; gap: 6px;
-    max-height: 0; opacity: 0; overflow: hidden;
-    transition: max-height 280ms cubic-bezier(0.2,0.8,0.2,1), opacity 220ms ease;
-  }
-  .tools-sidebar.open .tools-sidebar-panel { max-height: 220px; opacity: 1; }
-
-  .tools-panel-label {
-    font-weight: 700; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #AFAFB6;
-    padding: 0 4px 2px;
-  }
-  .tools-panel-btn {
-    display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
-    border: 2px solid transparent; background: #F7F6FF; color: #18181B; font-family: inherit; font-weight: 600; font-size: 13.5px;
-    padding: 9px 10px; border-radius: 10px; cursor: pointer; transition: all 150ms cubic-bezier(0.2,0.8,0.2,1);
-    white-space: nowrap;
-  }
-  .tools-panel-btn svg { width: 16px; height: 16px; color: #5046E8; flex-shrink: 0; }
-  .tools-panel-btn:hover { background: #EDEBFC; }
-  .tools-panel-btn.active { background: #EDEBFC; }
+  @media (max-width: 760px) { .mode-switch { margin-left: 0; } }
 
   .app-main { flex: 1 1 auto; min-width: 0; }
 
@@ -247,26 +219,9 @@
 <body>
 
 <div class="app-shell">
-  <aside class="tools-sidebar" id="toolsSidebar">
-    <button type="button" class="tools-sidebar-toggle" id="toolsSidebarToggle" title="More Tools" aria-label="More Tools">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-    <div class="tools-sidebar-panel" id="toolsSidebarPanel">
-      <div class="tools-panel-label">More Tools</div>
-      <button type="button" class="tools-panel-btn" id="gotoSplitterBtn" data-view="splitter">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M18 3v18M3 9h4M17 9h4M3 15h4M17 15h4"/></svg>
-        PDF Splitter
-      </button>
-      <button type="button" class="tools-panel-btn" id="gotoRenamerBtn" data-view="renamer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        Document Renamer
-      </button>
-    </div>
-  </aside>
-
   <main class="app-main" id="appMain">
 
-<div class="page" id="renamerView">
+<div class="page" id="renamerView" style="display:none;">
   <div class="wrap">
 
     <header>
@@ -291,6 +246,10 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
           Reset
         </button>
+        <div class="mode-switch" role="group" aria-label="Switch tool">
+          <button type="button" data-view="splitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M18 3v18M3 9h4M17 9h4M3 15h4M17 15h4"/></svg>PDF Splitter</button>
+          <button type="button" data-view="renamer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Document Renamer</button>
+        </div>
       </div>
     </header>
     <input type="file" id="fileInput" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
@@ -329,7 +288,7 @@
   </div>
 </div>
 
-<div class="page" id="splitterView" style="display:none;">
+<div class="page" id="splitterView">
   <div class="wrap">
 
     <header>
@@ -358,6 +317,10 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
           Reset
         </button>
+        <div class="mode-switch" role="group" aria-label="Switch tool">
+          <button type="button" data-view="splitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M18 3v18M3 9h4M17 9h4M3 15h4M17 15h4"/></svg>PDF Splitter</button>
+          <button type="button" data-view="renamer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Document Renamer</button>
+        </div>
       </div>
     </header>
     <input type="file" id="splitFileInput" accept=".pdf,application/pdf">
@@ -636,8 +599,12 @@ function handleFiles(fileListObj) {
   touchFooter();
 }
 
-/* Alle Buchstaben inkl. Umlaute und Akzente (ä, ö, ü, ß, é, ç, ł, ś, ø, ş ...) */
-const NAME_PART = "\\p{Lu}[\\p{L}\\p{M}]+(?:\\s*-\\s*\\p{Lu}[\\p{L}\\p{M}]+)*";
+/* Alle Buchstaben inkl. Umlaute und Akzente (ä, ö, ü, ß, é, ç, ł, ś, ø, ş ...).
+   Apostroph-Namen wie d'Heureuse, O'Brien, D'Angelo werden ebenfalls erkannt
+   (gerader ' und typografische Varianten ’ ʼ ´ `). */
+const APOS = "['\\u2019\\u02BC\\u00B4`]";
+const NAME_WORD = "(?:\\p{L}{1,2}" + APOS + ")?\\p{Lu}[\\p{L}\\p{M}]+(?:" + APOS + "\\p{L}[\\p{L}\\p{M}]*)*";
+const NAME_PART = NAME_WORD + "(?:\\s*-\\s*" + NAME_WORD + ")*";
 
 /**
  * Fallback-Erkennung: sucht nach dem klassischen Anschriftenfeld eines
@@ -668,11 +635,30 @@ function isSenderLine(line) {
   return /\|/.test(line) || /isarwinkel|wemolo|parkdepot/i.test(line);
 }
 
+/*
+ * Ein Name darf aus 2 bis 5 Wörtern bestehen, z. B. "Max Mustermann" oder
+ * "Florian Max Valentin Müller". Wir müssen nicht wissen, wo der Vorname
+ * endet: im Dateinamen steht zwischen Vor- und Nachname ohnehin nur ein
+ * Leerzeichen. Intern gilt das letzte Wort als Nachname, alle Wörter davor
+ * als Vorname(n) - so landet beim Korrigieren alles im passenden Feld.
+ */
+const MAX_NAME_WORDS = 5;
+const FULL_NAME = NAME_PART + '(?:[ \\t]+' + NAME_PART + '){1,' + (MAX_NAME_WORDS - 1) + '}';
+
+function splitFullName(raw) {
+  const words = String(raw || '').replace(/\s*-\s*/g, '-').trim().split(/\s+/).filter(Boolean);
+  if (words.length < 2) return null;
+  return {
+    vorname: words.slice(0, -1).join(' '),
+    nachname: words[words.length - 1]
+  };
+}
+
 function detectNameFromAddressBlock(text) {
   const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
   const streetPattern = /(straße|strasse|str\.?|weg|allee|platz|gasse|ring|winkel|damm|ufer|steig|markt|berg|hof|park)\s*\d+/i;
   const postalPattern = /^\d{4,5}\s+\S+/;
-  const nameLinePattern = new RegExp('^(' + NAME_PART + ')\\s+(' + NAME_PART + ')$', 'u');
+  const nameLinePattern = new RegExp('^(' + FULL_NAME + ')$', 'u');
 
   for (let i = 0; i < lines.length - 1; i++) {
     const nameMatch = lines[i].match(nameLinePattern);
@@ -686,13 +672,44 @@ function detectNameFromAddressBlock(text) {
     const lineAfter = lines[i + 2] || '';
 
     if (streetPattern.test(nextLine) || postalPattern.test(nextLine) || postalPattern.test(lineAfter)) {
-      return {
-        vorname: nameMatch[1].replace(/\s*-\s*/g, '-'),
-        nachname: nameMatch[2].replace(/\s*-\s*/g, '-')
-      };
+      return splitFullName(nameMatch[1]);
     }
   }
   return null;
+}
+
+/*
+ * Anrede-Erkennung: "Herr"/"Frau" (auch "Herrn", Mr/Mrs/Ms), danach der
+ * komplette Name (2-5 Wörter) - in derselben Zeile ODER in der Zeile direkt
+ * darunter. Titel wie "Dr." oder "Prof." werden übersprungen.
+ * Firmennamen (z. B. "Wemolo GmbH") werden nie als Name genommen.
+ * Fallback: Anschriftenfeld (Name, darunter Straße/PLZ).
+ */
+function findNameInText(text) {
+  const namePattern = new RegExp(
+    '\\b(?:Mr|Mrs|Ms|Frau|Herrn|Herr)\\.?\\s+' +
+    '(?:(?:Dr|Prof|Dipl)\\.\\s*)*' +
+    '(' + FULL_NAME + ')',
+    'gu'
+  );
+
+  for (const m of text.matchAll(namePattern)) {
+    let words = m[1].replace(/\s*-\s*/g, '-').trim().split(/\s+/);
+
+    // Steht direkt danach eine Hausnummer ("Herr Max Mustermann Musterstraße 5"),
+    // gehört das letzte Wort zur Straße und nicht zum Namen.
+    const after = text.slice(m.index + m[0].length);
+    if (/^[ \t]*\d/.test(after) && words.length > 2) words = words.slice(0, -1);
+
+    // Firmen-/Anredewörter am Ende abschneiden; steckt eins mittendrin -> kein Name
+    while (words.length > 2 && NON_NAME_WORDS.has(words[words.length - 1].toLowerCase())) words.pop();
+    if (isNonNameLine(words.join(' '))) continue;
+
+    const result = splitFullName(words.join(' '));
+    if (result) return result;
+  }
+
+  return detectNameFromAddressBlock(text);
 }
 
 /**
@@ -727,25 +744,7 @@ async function detectName(item) {
     // NFC: "A" + Pünktchen (zwei Zeichen, kommt in PDFs vor) wird zu einem "Ä"
     const text = (await extractText(item)).normalize('NFC');
 
-    /*
-     * Anrede-Erkennung: "Herr"/"Frau" (auch "Herrn", Mr/Mrs/Ms), danach
-     * Vor- und Nachname - in derselben Zeile ODER in der Zeile direkt
-     * darunter. Titel wie "Dr." oder "Prof." werden übersprungen.
-     * Firmennamen (z. B. "Wemolo GmbH") werden nie als Name genommen.
-     */
-    const namePattern = new RegExp(
-      '\\b(?:Mr|Mrs|Ms|Frau|Herrn|Herr)\\.?\\s+' +
-      '(?:(?:Dr|Prof|Dipl)\\.\\s*)*' +
-      '(' + NAME_PART + ')[ \\t]+(' + NAME_PART + ')',
-      'gu'
-    );
-    let match = null;
-    for (const m of text.matchAll(namePattern)) {
-      if (isNonNameLine(m[1] + ' ' + m[2])) continue;
-      match = { vorname: m[1].replace(/\s*-\s*/g, '-'), nachname: m[2].replace(/\s*-\s*/g, '-') };
-      break;
-    }
-    if (!match) match = detectNameFromAddressBlock(text);
+    const match = findNameInText(text);
 
     if (match) {
       item.vorname = match.vorname;
@@ -761,8 +760,10 @@ async function detectName(item) {
   }
 }
 
+/* Leerzeichen bleiben erhalten (mehrere werden zu einem zusammengefasst),
+   nur Zeichen, die in Dateinamen verboten sind, werden entfernt. */
 function sanitize(str) {
-  return String(str || '').trim().replace(/\s+/g, '_').replace(/[\/\\:*?"<>|]/g, '');
+  return String(str || '').replace(/[\/\\:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
 }
 
 function computeNewName(item) {
@@ -771,7 +772,9 @@ function computeNewName(item) {
   if (!description.trim() || !selectedDate) return null;
   const datePart = `${selectedDate.getFullYear()}${pad2(selectedDate.getMonth() + 1)}${pad2(selectedDate.getDate())}`;
   const ext = item.originalName.split('.').pop().toLowerCase();
-  return [datePart, sanitize(description), sanitize(item.vorname), sanitize(item.nachname)].join('_') + '.' + ext;
+  // Format: JJJJMMTT_Document Description_Vorname Nachname.ext
+  const fullName = `${sanitize(item.vorname)} ${sanitize(item.nachname)}`;
+  return [datePart, sanitize(description), fullName].join('_') + '.' + ext;
 }
 
 function recomputeAll() {
@@ -1137,41 +1140,27 @@ resetBtn.addEventListener('click', () => {
 render();
 
 /* ==========================================================
-   Tool-Umschalter (Document Renamer <-> PDF Splitter)
-   Sidebar auf Höhe des Logos: klappt auf und schiebt den
-   Hauptbereich (app-main) nach rechts
+   Tool-Umschalter (PDF Splitter <-> Document Renamer)
+   Umschalter rechts neben den Buttons, in beiden Ansichten
    ========================================================== */
-const toolsSidebar = document.getElementById('toolsSidebar');
-const toolsSidebarToggle = document.getElementById('toolsSidebarToggle');
 const renamerView = document.getElementById('renamerView');
 const splitterView = document.getElementById('splitterView');
-const gotoSplitterBtn = document.getElementById('gotoSplitterBtn');
-const gotoRenamerBtn = document.getElementById('gotoRenamerBtn');
+const modeButtons = document.querySelectorAll('.mode-switch button');
 
 function showView(name) {
   renamerView.style.display = name === 'renamer' ? '' : 'none';
   splitterView.style.display = name === 'splitter' ? '' : 'none';
-  gotoRenamerBtn.classList.toggle('active', name === 'renamer');
-  gotoSplitterBtn.classList.toggle('active', name === 'splitter');
+  modeButtons.forEach(btn => {
+    const on = btn.dataset.view === name;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  closeCalendar();
 }
 
-function openDrawer() { toolsSidebar.classList.add('open'); }
-function closeDrawer() { toolsSidebar.classList.remove('open'); }
+modeButtons.forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.view)));
 
-toolsSidebarToggle.addEventListener('click', (e) => {
-  e.stopPropagation();
-  if (toolsSidebar.classList.contains('open')) closeDrawer(); else openDrawer();
-});
-
-document.addEventListener('click', (e) => {
-  if (toolsSidebar.classList.contains('open') && !toolsSidebar.contains(e.target)) closeDrawer();
-});
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
-
-gotoSplitterBtn.addEventListener('click', () => { showView('splitter'); closeDrawer(); });
-gotoRenamerBtn.addEventListener('click', () => { showView('renamer'); closeDrawer(); });
-
-showView('renamer'); // Standard: wie bisher direkt der Document Renamer
+showView('splitter'); // Standard: beim Öffnen startet der PDF Splitter
 
 /* ==========================================================
    PDF Splitter
